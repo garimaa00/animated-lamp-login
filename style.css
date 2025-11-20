@@ -1,0 +1,250 @@
+body{
+    margin: 0;
+    background: #000;
+    font-family: Poppins, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.container{
+    text-align: center;
+
+}
+
+/* ----- Lamp -----*/
+.lamp{
+    position: relative;
+    width: 200px;
+    margin: auto;
+    animation: gentleWiggle 4s infinite ease-in-out;
+}
+@keyframes gentleWiggle {
+    0%,100% { transform: rotate(0deg); }
+    50% { transform: rotate(1.5deg); }
+}
+
+.lamp-shade{
+    width: 160px;
+    height: 130px;
+    background: linear-gradient(to bottom ,#4c4c4c,#2a2a2a);
+    border-radius: 80px 80px 40px 40px;
+    margin:auto;
+    position: realtive;
+    transition: 0.4s;
+    box-shadow: 0 0 20px rgba(255,150,200,0.5);
+    animation: shadePulse 4s infinite;
+}
+@keyframes shadePulse {
+    0%,100% { filter: brightness(1); }
+    50% { filter: brightness(1.15); }
+}
+/*face*/
+.face{
+    position:absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+}
+
+.eye{
+    width: 16px;
+    height: 16px;
+    background: #000;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 12px;
+    animation: blink 6s infinite;
+}
+@keyframes blink {
+    0%, 95%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.1); }
+}
+
+.smile{
+    width:40px;
+    height:20px;
+    border-radius: 0 0 40px 40px;
+    border-bottom: 3px solid #000;
+    display: block;
+    margin: 8px auto 0;
+    animation: smileBounce 3s infinite;
+
+}
+@keyframes smileBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+}
+
+.tongue{
+    width: 15px;
+    height: 12px;
+    background: #ff7fae;
+    border-radius: 0 0 10px 10px;
+    margin: -6px auto 0;
+    animation: tongueWiggle 2.5s infinite;
+}
+
+@keyframes tongueWiggle {
+    0%,100% { transform: rotate(0); }
+    50% { transform: rotate(5deg); }
+}
+
+/* ----- Lamp Shade ----- */
+.lamp-shade{
+    width: 160px;
+    height: 130px;
+    background: linear-gradient(to bottom, #4c4c4c, #2a2a2a);
+    border-radius: 80px 80px 40px 40px;
+    margin: auto;
+    position: relative;
+    transition: 0.4s;
+    box-shadow: 0 0 20px rgba(255,150,200,0.5);
+    animation: shadePulse 4s infinite;
+}
+
+
+
+/* Light when lamp turns on */
+.lamp-light {
+    position: absolute;
+    top: 15px;           /* moved up inside the shade */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130px;
+    height: 110px;
+    background: radial-gradient(circle at center,
+        rgba(255, 240, 255, 0.9) 0%,
+        rgba(255, 220, 250, 0.6) 40%,
+        rgba(255, 180, 230, 0.2) 70%,
+        transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.7s ease;
+    pointer-events: none;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.lamp-stand{
+    width: 12px;
+    height: 120px;
+    background: #ff9acb;
+    margin: auto;
+    margin-top: -15px;
+    border-radius: 12px;
+}
+
+.lamp-base{
+    width:150px;
+    height:30px;
+    background: #ff8fc6;
+    border-radius: 50px;
+    margin: 10px auto 0;
+    box-shadow: 0 4px 10px rgba(255,150,200,0.4);
+}
+
+.lamp-on .lamp-light{
+    opacity: 1 ;
+    animation: glowPulse 2.2s infinite alternate;
+}
+@keyframes glowPulse {
+    0% { transform:  translateX(-50%) scale(0.95); opacity: 0.75; }
+    100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* -----Pull strings---*/
+.pull-string{
+    position: absolute;
+    top: 118px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    transition: transform 0.4s  cubic-bezier(0.2, 0.8, 0.4, 1);;
+    animation: pullFloat 3s infinite ease-in-out;
+    z-index: 10;
+}
+@keyframes pullFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+}
+
+/*-- pull animation--*/
+.pull-string:active{
+    transform: translateY(25px);
+}
+
+.string-line{
+    width:5px;
+    height: 80px;
+    background: #fff8fb;
+    margin: auto;
+    border-radius: 3px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.string-ball{
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    margin: 8px auto 0;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+}
+
+
+/*--login box--*/
+.login-box{
+    width: 300px;
+    margin: 40px auto 0;
+    padding: 20px;
+    background: rgba(255,200,230,0.7);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    border: 2px solid #ff8fc6;
+    opacity: 0;
+    transform: translateY(40px);
+    pointer-events: none;
+    transition: 0.7s ease;
+}
+.login-box input {
+    width: 90%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin: 10px 0;
+    background: #fff;
+    font-size: 14px;
+}
+
+
+.login-box button {
+    width: 95%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #ff6fb2;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(255,120,180,0.5);
+}
+
+.forgot{
+    color: #ff6fb2;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* show login form */
+.show-login{
+    opacity: 1;
+    transform: translateY(0px);
+    pointer-events: auto;
+    animation: loginPop 0.6s ease;
+}
+@keyframes loginPop {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
